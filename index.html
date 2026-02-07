@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ELCO Elevators | Reliable Vertical Transportation Solutions</title>
+    <meta
+      name="description"
+      content="ELCO Elevators provides reliable elevator and escalator solutions for residential, commercial, hospital, and industrial projects with installation, maintenance, and modernization services."
+    />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='72' height='72' rx='12' fill='%230F172A'/%3E%3Cpath d='M20 52V20h8l8 12 8-12h8v32h-8V34l-8 12-8-12v18h-8Z' fill='%23F97316'/%3E%3C/svg%3E" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                // Deep corporate blues inspired by elco-elevator.com
+                primary: "#002b5c", // main header / hero
+                primarySoft: "#0b3d80",
+                secondary: "#0f172a",
+                accent: "#f59e0b", // warm amber highlight
+                accentSoft: "#fef3c7",
+              },
+            },
+            fontFamily: {
+              sans: ["system-ui", "Segoe UI", "sans-serif"],
+            },
+            boxShadow: {
+              "elevated-soft":
+                "0 18px 45px -18px rgba(15,23,42,0.45), 0 0 0 1px rgba(15,23,42,0.04)",
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Custom styles -->
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+
+  <body
+    class="min-h-screen bg-slate-50 text-slate-900 antialiased relative dark:bg-slate-950 dark:text-slate-50"
+    data-theme="dark"
+  >
+    <!-- Page Loader -->
+    <div
+      id="page-loader"
+      class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950 transition-opacity duration-500"
+      aria-label="Page loading"
+      role="status"
+    >
+      <div class="flex flex-col items-center gap-4">
+        <div
+          class="h-14 w-14 rounded-full border-2 border-slate-700 border-t-brand-accent animate-spin"
+        ></div>
+        <p class="text-sm font-medium tracking-wide text-slate-300">
+          Initializing vertical solutions...
+        </p>
+      </div>
+    </div>
+
+    <!-- Back to top button -->
+    <button
+      id="back-to-top"
+      class="fixed bottom-6 right-6 z-40 hidden h-11 w-11 items-center justify-center rounded-full bg-brand-accent text-slate-950 shadow-elevated-soft transition hover:bg-orange-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300"
+      aria-label="Back to top"
+    >
+      <span class="text-lg font-semibold leading-none">^</span>
+    </button>
+
+    <!-- Sticky header -->
+    <header
+      class="fixed inset-x-0 top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur dark:border-slate-800/80 dark:bg-brand-primary/95"
+    >
+      <nav
+        class="mx-auto flex max-w-6xl items-center justify-between gap-6 px-4 py-3 lg:px-6"
+        aria-label="Main navigation"
+      >
+        <!-- Logo -->
+        <a href="#home" class="flex items-center gap-3">
+          <div
+            class="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-sky-400 to-brand-accent shadow-lg shadow-sky-500/40"
+          >
+            <span class="text-lg font-black tracking-tight text-slate-950"
+              >E</span
+            >
+          </div>
+          <div class="flex flex-col">
+            <span class="text-sm font-semibold tracking-[0.22em] text-slate-400"
+              >ELCO</span
+            >
+            <span class="text-sm font-semibold text-slate-50"
+              >Elevators</span
+            >
+          </div>
+        </a>
+
+        <!-- Desktop nav -->
+        <div class="hidden items-center gap-8 text-sm font-medium lg:flex">
+          <a href="#about" class="nav-link">About</a>
+          <a href="#products" class="nav-link">Products</a>
+          <a href="#projects" class="nav-link">Projects</a>
+          <a href="#services" class="nav-link">Services</a>
+          <a href="#design" class="nav-link">Cabin Design</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </div>
+
+        <!-- Header actions -->
+        <div class="flex items-center gap-3">
+          <button
+            id="theme-toggle"
+            class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-700/70 bg-slate-900/60 text-slate-200 shadow-sm transition hover:border-slate-500 hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
+            aria-label="Toggle dark mode"
+          >
+            <span id="theme-icon-sun" class="hidden">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-4 w-4"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+              >
+                <path
+                  d="M10 3.5a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0V4.25A.75.75 0 0 1 10 3.5ZM10 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"
+                />
+                <path
+                  fill-rule="evenodd"
+                  d="M10 1.5a.75.75 0 0 1 .75.75v1a.75.75 0 0 1-1.5 0v-1A.75.75 0 0 1 10 1.5Zm0 13.5a.75.75 0 0 1 .75.75v1a.75.75 0 0 1-1.5 0v-1A.75.75 0 0 1 10 15Zm8-5a.75.75 0 0 1-.75.75h-1a.75.75 0 0 1 0-1.5h1A.75.75 0 0 1 18 10ZM4.75 10A.75.75 0 0 1 4 10.75h-1a.75.75 0 0 1 0-1.5h1A.75.75 0 0 1 4.75 10Zm10.303-5.303a.75.75 0 0 1 0 1.06L14.5 6.31a.75.75 0 0 1-1.06-1.06l.553-.553a.75.75 0 0 1 1.06 0Zm-9.546 9.546a.75.75 0 0 1 0 1.06L4.954 16.5a.75.75 0 0 1-1.06-1.06l.553-.553a.75.75 0 0 1 1.06 0Zm9.546 1.06a.75.75 0 0 1-1.06 0l-.553-.553A.75.75 0 0 1 14.5 13.64l.553.553a.75.75 0 0 1 0 1.06ZM6.56 6.56A.75.75 0 0 1 5.5 7.62l-.553-.553a.75.75 0 0 1 1.06-1.06L6.56 6.56Z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+            </span>
+            <span id="theme-icon-moon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-4 w-4"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M9.598 1.592a.75.75 0 0 1 .785.175 7 7 0 0 1 7.85 7.85.75.75 0 0 1-.96.574 5.5 5.5 0 0 0-6.946 6.946.75.75 0 0 1-.574.96 7 7 0 0 1-7.85-7.85.75.75 0 0 1 .96-.574 5.5 5.5 0 0 0 6.946-6.946.75.75 0 0 1 .789-.135Z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+            </span>
+          </button>
+
+          <a
+            href="#contact"
+            class="hidden rounded-full bg-brand-accent px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-slate-950 shadow-elevated-soft transition hover:bg-amber-400 lg:inline-flex"
+          >
+            Get a quote
+          </a>
+
+          <!-- Mobile menu button -->
+          <button
+            id="mobile-menu-toggle"
+            class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-700/80 bg-slate-950/80 text-slate-100 lg:hidden"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            aria-label="Toggle navigation"
+          >
+            <svg
+              id="icon-menu-open"
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-5 w-5"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M3 5.25A.75.75 0 0 1 3.75 4.5h12.5a.75.75 0 0 1 0 1.5H3.75A.75.75 0 0 1 3 5.25Zm0 9.5A.75.75 0 0 1 3.75 14h12.5a.75.75 0 0 1 0 1.5H3.75A.75.75 0 0 1 3 14.75Zm0-4.75A.75.75 0 0 1 3.75 9.5h12.5a.75.75 0 0 1 0 1.5H3.75A.75.75 0 0 1 3 10.25Z"
+                clip-rule="evenodd"
+              />
+            </svg>
+            <svg
+              id="icon-menu-close"
+              xmlns="http://www.w3.org/2000/svg"
+              class="hidden h-5 w-5"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M4.22 4.22a.75.75 0 0 1 1.06 0L10 8.94l4.72-4.72a.75.75 0 1 1 1.06 1.06L11.06 10l4.72 4.72a.75.75 0 1 1-1.06 1.06L10 11.06l-4.72 4.72a.75.75 0 0 1-1.06-1.06L8.94 10 4.22 5.28a.75.75 0 0 1 0-1.06Z"
+                clip-rule="evenodd"
+              />
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Mobile menu -->
+      <div
+        id="mobile-menu"
+        class="hidden border-t border-slate-800/80 bg-slate-950/95 px-4 pb-4 pt-2 lg:hidden"
+      >
+        <div class="flex flex-col gap-2 text-sm font-medium">
+          <a href="#about" class="nav-link-mobile">About</a>
+          <a href="#products" class="nav-link-mobile">Products</a>
+          <a href="#projects" class="nav-link-mobile">Projects</a>
+          <a href="#services" class="nav-link-mobile">Services</a>
+          <a href="#design" class="nav-link-mobile">Cabin Design</a>
+          <a href="#contact" class="nav-link-mobile">Contact</a>
+          <a
+            href="#contact"
+            class="mt-2 inline-flex items-center justify-center rounded-full bg-brand-accent px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-slate-950 shadow-elevated-soft hover:bg-orange-400"
+          >
+            Get a quote
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="pt-24 lg:pt-28">
+      <!-- Hero section -->
+      <section
+        id="home"
+        class="relative overflow-hidden border-b border-slate-200 bg-gradient-to-b from-slate-50 via-white to-slate-100 dark:border-slate-800/80 dark:from-brand-primary dark:via-brand-primary/95 dark:to-slate-950"
+      >
+        <div
+          class="pointer-events-none absolute inset-0 opacity-70 [background-image:radial-gradient(circle_at_0_0,#f97316_0,transparent_55%),radial-gradient(circle_at_90%_10%,#f9731622_0,transparent_60%),radial-gradient(circle_at_50%_120%,#1e293b_0,transparent_60%)]"
+        ></div>
+
+        <div
+          class="relative mx-auto flex max-w-6xl flex-col gap-12 px-4 py-16 lg:flex-row lg:items-center lg:py-24 lg:px-6"
+        >
+          <!-- Copy -->
+          <div class="max-w-xl space-y-8" data-animate="fade-up">
+            <p
+              class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-slate-900/70 px-3 py-1 text-xs font-medium uppercase tracking-[0.26em] text-slate-300 shadow-sm"
+            >
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+              Since 1996 · Turnkey Lift Solutions
+            </p>
+
+            <h1
+              class="text-balance text-3xl font-semibold tracking-tight text-slate-50 sm:text-4xl lg:text-5xl"
+            >
+              Reliable Vertical Transportation Solutions
+              <span class="block text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-amber-300 to-orange-500"
+                >engineered for demanding buildings.</span
+              >
+            </h1>
+
+            <p
+              class="max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base"
+            >
+              ELCO Elevators designs, supplies, installs, and maintains advanced
+              elevator and escalator systems for residential, commercial, and
+              specialized facilities. From hospitals to high‑rise towers, we
+              deliver safe, smooth, and efficient people and cargo movement.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4">
+              <a
+                href="#products"
+                class="inline-flex items-center justify-center rounded-full bg-brand-accent px-6 py-3 text-sm font-semibold text-slate-950 shadow-elevated-soft transition hover:bg-orange-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300"
+              >
+                View products
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="ml-2 h-4 w-4"
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M3.75 4A.75.75 0 0 1 4.5 3.25h11.75a.75.75 0 0 1 .75.75v11.75a.75.75 0 0 1-1.5 0V5.81L4.28 16.53a.75.75 0 1 1-1.06-1.06L14.69 4.75H3.75A.75.75 0 0 1 3.75 4Z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+              </a>
+
+              <a
+                href="#contact"
+                class="inline-flex items-center justify-center rounded-full border border-slate-700 bg-slate-950/60 px-6 py-3 text-sm font-semibold text-slate-50 shadow-sm transition hover:border-slate-500 hover:bg-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
+              >
+                Contact us
+              </a>
+            </div>
+
+            <dl class="mt-6 grid grid-cols-3 gap-4 text-xs sm:text-sm">
+              <div>
+                <dt class="text-slate-400">Years of experience</dt>
+                <dd
+                  class="mt-1 text-lg font-semibold text-slate-50"
+                  data-counter
+                  data-counter-target="30"
+                >
+                  0
+                </dd>
+              </div>
+              <div>
+                <dt class="text-slate-400">Projects delivered</dt>
+                <dd
+                  class="mt-1 text-lg font-semibold text-slate-50"
+                  data-counter
+                  data-counter-target="850"
+                >
+                  0
+                </dd>
+              </div>
+              <div>
+                <dt class="text-slate-400">Maintenance contracts</dt>
+                <dd
+                  class="mt-1 text-lg font-semibold text-slate-50"
+                  data-counter
+                  data-counter-target="420"
+                >
+                  0
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Hero visual -->
+          <div
+            class="relative flex-1"
+            aria-hidden="true"
+            data-animate="fade-left"
+          >
+            <div
+              class="absolute -left-10 top-8 h-24 w-24 rounded-3xl border border-orange-500/40 bg-gradient-to-br from-orange-500/20 via-transparent to-slate-950/80 blur-2xl"
+            ></div>
+            <div
+              class="absolute -right-12 bottom-0 h-40 w-40 rounded-full bg-gradient-to-br from-indigo-500/30 via-transparent to-slate-950 blur-2xl"
+            ></div>
+
+            <div
+              class="relative mx-auto max-w-md rounded-3xl border border-slate-800/80 bg-slate-950/80 p-4 shadow-elevated-soft backdrop-blur-sm"
+            >
+              <div class="flex items-center justify-between">
+                <p class="text-xs font-medium uppercase tracking-[0.18em] text-slate-400">
+                  Elevator group overview
+                </p>
+                <span
+                  class="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-300"
+                >
+                  <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                  Online
+                </span>
+              </div>
+
+              <!-- Simulated elevator shaft illustration -->
+              <div class="mt-4 grid grid-cols-5 gap-3">
+                <div
+                  class="col-span-3 space-y-3 rounded-2xl border border-slate-800 bg-gradient-to-b from-slate-900 to-slate-950 p-3"
+                >
+                  <div class="flex items-center justify-between">
+                    <p class="text-[11px] font-medium text-slate-300">
+                      High‑rise passenger group
+                    </p>
+                    <span class="rounded-full bg-slate-900 px-2 py-0.5 text-[10px] text-slate-400">
+                      24 stops
+                    </span>
+                  </div>
+                  <div class="flex gap-2">
+                    <!-- Shaft -->
+                    <div
+                      class="relative h-40 flex-1 rounded-xl border border-slate-800 bg-slate-950/80"
+                    >
+                      <div class="absolute inset-x-3 top-2 flex justify-between">
+                        <span class="h-1 w-6 rounded-full bg-slate-800"></span>
+                        <span class="h-1 w-6 rounded-full bg-slate-800"></span>
+                      </div>
+                      <div class="absolute inset-x-3 bottom-2 flex justify-between">
+                        <span class="h-1 w-6 rounded-full bg-slate-800"></span>
+                        <span class="h-1 w-6 rounded-full bg-slate-800"></span>
+                      </div>
+                      <!-- Elevator car placeholder -->
+                      <div
+                        class="absolute left-1/2 top-6 w-20 -translate-x-1/2 rounded-xl border border-orange-400/60 bg-gradient-to-br from-slate-900 to-slate-950/60 p-1.5 shadow-[0_0_0_1px_rgba(15,23,42,0.7)]"
+                      >
+                        <div
+                          class="h-16 rounded-lg bg-gradient-to-b from-slate-900 via-slate-800/80 to-slate-900"
+                        >
+                          <div
+                            class="flex h-full items-center justify-center text-[10px] font-medium text-slate-200"
+                          >
+                            Cabin mockup
+                          </div>
+                        </div>
+                        <div
+                          class="mt-1 flex items-center justify-between text-[9px] text-slate-400"
+                        >
+                          <span>Level 12</span>
+                          <span class="inline-flex items-center gap-0.5">
+                            <span class="h-1 w-1 rounded-full bg-emerald-400"></span>
+                            Ready
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Status -->
+                    <div class="w-20 space-y-2 text-[10px]">
+                      <div
+                        class="rounded-lg border border-slate-800 bg-slate-950/90 px-2 py-1.5"
+                      >
+                        <p class="text-[10px] text-slate-400">Peak traffic</p>
+                        <p class="mt-1 text-xs font-semibold text-slate-50">
+                          680 ppl/hr
+                        </p>
+                      </div>
+                      <div
+                        class="rounded-lg border border-slate-800 bg-slate-950/90 px-2 py-1.5"
+                      >
+                        <p class="text-[10px] text-slate-400">Energy</p>
+                        <p class="mt-1 text-xs font-semibold text-emerald-300">
+                          A‑rated
+                        </p>
+                      </div>
+                      <div
+                        class="rounded-lg border border-slate-800 bg-slate-950/90 px-2 py-1.5"
+                      >
+                        <p class="text-[10px] text-slate-400">Status</p>
+                        <p class="mt-1 text-xs font-semibold text-emerald-300">
+                          Running
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="col-span-2 space-y-3 rounded-2xl border border-slate-800 bg-slate-950/70 p-3"
+                >
+                  <p class="text-[11px] font-medium text-slate-300">
+                    Live portfolio mix
+                  </p>
+                  <div class="flex flex-col gap-2">
+                    <div class="flex items-center justify-between text-[10px]">
+                      <span class="text-slate-400">Residential</span>
+                      <span class="font-semibold text-slate-100">42%</span>
+                    </div>
+                    <div class="h-1.5 rounded-full bg-slate-900">
+                      <div
+                        class="h-full w-[42%] rounded-full bg-gradient-to-r from-orange-400 to-amber-300"
+                      ></div>
+                    </div>
+                    <div class="flex items-center justify-between text-[10px]">
+                      <span class="text-slate-400">Commercial</span>
+                      <span class="font-semibold text-slate-100">33%</span>
+                    </div>
+                    <div class="h-1.5 rounded-full bg-slate-900">
+                      <div
+                        class="h-full w-[33%] rounded-full bg-gradient-to-r from-sky-400 to-cyan-300"
+                      ></div>
+                    </div>
+                    <div class="flex items-center justify-between text-[10px]">
+                      <span class="text-slate-400">Healthcare &amp; other</span>
+                      <span class="font-semibold text-slate-100">25%</span>
+                    </div>
+                    <div class="h-1.5 rounded-full bg-slate-900">
+                      <div
+                        class="h-full w-[25%] rounded-full bg-gradient-to-r from-emerald-400 to-teal-300"
+                      ></div>
+                    </div>
+                  </div>
+                  <p class="mt-1 text-[10px] text-slate-500">
+                    Data for illustration only.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About section -->
+      <section
+        id="about"
+        class="scroll-mt-28 border-b border-slate-200 bg-slate-50 dark:border-slate-800/70 dark:bg-brand-primary/95"
+      >
+        <div class="mx-auto max-w-6xl px-4 py-16 lg:px-6 lg:py-20">
+          <div class="grid gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+            <div data-animate="fade-up">
+              <p class="section-kicker">About ELCO Elevators</p>
+              <h2 class="section-title">
+                Engineering safe, reliable movement for every type of building.
+              </h2>
+              <p class="section-body">
+                Founded in 1996, ELCO Elevators has grown into a trusted
+                partner for developers, facility managers, and consultants
+                seeking reliable vertical transportation solutions. Our team
+                blends local market insight with global elevator technologies to
+                deliver systems that perform day after day.
+              </p>
+              <p class="section-body mt-3">
+                We cover the full lifecycle of your equipment—from design and
+                engineering through installation, modernization, and preventive
+                maintenance—ensuring maximum uptime and safety compliance.
+              </p>
+
+              <div
+                class="mt-8 grid gap-6 rounded-2xl border border-slate-800 bg-slate-950/80 p-5 sm:grid-cols-2"
+              >
+                <div>
+                  <h3 class="text-sm font-semibold text-slate-50">
+                    Mission
+                  </h3>
+                  <p class="mt-2 text-sm text-slate-300">
+                    To provide safe, energy‑efficient, and dependable vertical
+                    transportation solutions that enhance the way people move
+                    through modern buildings.
+                  </p>
+                </div>
+                <div>
+                  <h3 class="text-sm font-semibold text-slate-50">Vision</h3>
+                  <p class="mt-2 text-sm text-slate-300">
+                    To be the preferred elevator partner across the region,
+                    recognized for technical excellence, service reliability,
+                    and long‑term client relationships.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-6" data-animate="fade-left">
+              <div
+                class="rounded-2xl border border-slate-800 bg-slate-950/80 p-5"
+              >
+                <h3 class="text-sm font-semibold text-slate-50">
+                  Why partners choose ELCO
+                </h3>
+                <dl class="mt-4 space-y-3 text-sm">
+                  <div class="flex gap-3">
+                    <dt
+                      class="mt-1 h-6 w-6 flex-shrink-0 rounded-full bg-orange-500/10 text-center text-xs font-semibold text-orange-300"
+                    >
+                      Q
+                    </dt>
+                    <dd class="text-slate-300">
+                      <span class="font-semibold text-slate-50">Quality:</span>
+                      Certified components, precise installation, and rigorous
+                      testing aligned with international standards.
+                    </dd>
+                  </div>
+                  <div class="flex gap-3">
+                    <dt
+                      class="mt-1 h-6 w-6 flex-shrink-0 rounded-full bg-emerald-500/10 text-center text-xs font-semibold text-emerald-300"
+                    >
+                      S
+                    </dt>
+                    <dd class="text-slate-300">
+                      <span class="font-semibold text-slate-50">Safety:</span>
+                      Redundant safety systems and preventive maintenance
+                      programs keep passengers and assets protected.
+                    </dd>
+                  </div>
+                  <div class="flex gap-3">
+                    <dt
+                      class="mt-1 h-6 w-6 flex-shrink-0 rounded-full bg-sky-500/10 text-center text-xs font-semibold text-sky-300"
+                    >
+                      R
+                    </dt>
+                    <dd class="text-slate-300">
+                      <span class="font-semibold text-slate-50"
+                        >Reliability:</span
+                      >
+                      Robust designs tailored to building usage patterns for
+                      consistent performance.
+                    </dd>
+                  </div>
+                  <div class="flex gap-3">
+                    <dt
+                      class="mt-1 h-6 w-6 flex-shrink-0 rounded-full bg-violet-500/10 text-center text-xs font-semibold text-violet-300"
+                    >
+                      C
+                    </dt>
+                    <dd class="text-slate-300">
+                      <span class="font-semibold text-slate-50"
+                        >Customer service:</span
+                      >
+                      Dedicated support teams with rapid response and clear
+                      communication throughout your project.
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+
+              <!-- Brand partnership placeholder -->
+              <div
+                class="rounded-2xl border border-dashed border-slate-700/80 bg-slate-950/60 p-5"
+              >
+                <p class="text-xs font-semibold uppercase tracking-[0.26em] text-slate-400">
+                  Global brand partnerships
+                </p>
+                <p class="mt-2 text-sm text-slate-300">
+                  ELCO collaborates with leading international elevator
+                  manufacturers and technology providers to bring proven
+                  solutions and certified components to regional projects.
+                </p>
+                <div class="mt-4 flex flex-wrap items-center gap-3 text-xs">
+                  <span
+                    class="inline-flex items-center rounded-full border border-slate-700 bg-slate-900/80 px-3 py-1 text-slate-300"
+                  >
+                    International drive systems
+                  </span>
+                  <span
+                    class="inline-flex items-center rounded-full border border-slate-700 bg-slate-900/80 px-3 py-1 text-slate-300"
+                  >
+                    Certified safety gear
+                  </span>
+                  <span
+                    class="inline-flex items-center rounded-full border border-slate-700 bg-slate-900/80 px-3 py-1 text-slate-300"
+                  >
+                    Smart control panels
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Products section -->
+      <section
+        id="products"
+        class="scroll-mt-28 border-b border-slate-200 bg-slate-50 dark:border-slate-800/70 dark:bg-slate-950"
+      >
+        <div class="mx-auto max-w-6xl px-4 py-16 lg:px-6 lg:py-20">
+          <div class="flex flex-col gap-6 md:flex-row md:items-end">
+            <div data-animate="fade-up">
+              <p class="section-kicker">Products</p>
+              <h2 class="section-title">
+                Tailored elevator and escalator systems for every application.
+              </h2>
+              <p class="section-body">
+                From efficient passenger lifts to heavy‑duty cargo solutions,
+                ELCO designs and supplies systems matched to your building
+                profile, traffic requirements, and architectural intent.
+              </p>
+            </div>
+            <div class="md:ml-auto" data-animate="fade-left">
+              <div
+                class="flex flex-wrap gap-2 text-xs font-medium text-slate-200"
+              >
+                <button
+                  class="product-filter active"
+                  data-filter="all"
+                  type="button"
+                >
+                  All solutions
+                </button>
+                <button
+                  class="product-filter"
+                  data-filter="passenger"
+                  type="button"
+                >
+                  Passenger
+                </button>
+                <button
+                  class="product-filter"
+                  data-filter="cargo"
+                  type="button"
+                >
+                  Cargo &amp; service
+                </button>
+                <button
+                  class="product-filter"
+                  data-filter="healthcare"
+                  type="button"
+                >
+                  Healthcare
+                </button>
+                <button
+                  class="product-filter"
+                  data-filter="architectural"
+                  type="button"
+                >
+                  Architectural
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3"
+            data-animate="fade-up"
+          >
+            <!-- Product card template -->
+            <article
+              class="product-card"
+              data-category="passenger"
+              data-product="Passenger Elevators"
+            >
+              <div class="product-image" aria-hidden="true">
+                <div class="product-image-overlay">
+                  <span>High‑rise towers</span>
+                </div>
+              </div>
+              <div class="product-body">
+                <h3 class="product-title">Passenger Elevators</h3>
+                <p class="product-description">
+                  Smooth, quiet, and efficient passenger elevators for
+                  residential and commercial buildings, optimized for traffic
+                  flow and comfort.
+                </p>
+                <ul class="product-features">
+                  <li>Gearless &amp; machine room‑less (MRL) options</li>
+                  <li>Intelligent group control &amp; traffic analysis</li>
+                  <li>Energy‑efficient drives and LED lighting</li>
+                </ul>
+                <button class="product-cta" type="button">
+                  Learn more
+                </button>
+              </div>
+            </article>
+
+            <article
+              class="product-card"
+              data-category="cargo"
+              data-product="Cargo Elevators"
+            >
+              <div class="product-image product-image-alt" aria-hidden="true">
+                <div class="product-image-overlay">
+                  <span>Industrial &amp; logistics</span>
+                </div>
+              </div>
+              <div class="product-body">
+                <h3 class="product-title">Cargo Elevators</h3>
+                <p class="product-description">
+                  Robust freight and service elevators engineered for heavy
+                  loads, frequent cycles, and demanding industrial environments.
+                </p>
+                <ul class="product-features">
+                  <li>High capacity platforms and cabin finishes</li>
+                  <li>Impact‑resistant doors and thresholds</li>
+                  <li>Custom door configurations and controls</li>
+                </ul>
+                <button class="product-cta" type="button">
+                  Learn more
+                </button>
+              </div>
+            </article>
+
+            <article
+              class="product-card"
+              data-category="healthcare"
+              data-product="Hospital Elevators"
+            >
+              <div class="product-image" aria-hidden="true">
+                <div class="product-image-overlay">
+                  <span>Healthcare facilities</span>
+                </div>
+              </div>
+              <div class="product-body">
+                <h3 class="product-title">Hospital Elevators</h3>
+                <p class="product-description">
+                  Infection‑control focused bed and service elevators for
+                  hospitals and clinics, designed around critical care flows.
+                </p>
+                <ul class="product-features">
+                  <li>Spacious cabins for stretchers and equipment</li>
+                  <li>Antibacterial surfaces &amp; easy‑to‑clean finishes</li>
+                  <li>Priority and emergency operation modes</li>
+                </ul>
+                <button class="product-cta" type="button">
+                  Learn more
+                </button>
+              </div>
+            </article>
+
+            <article
+              class="product-card"
+              data-category="architectural"
+              data-product="Observation Elevators"
+            >
+              <div class="product-image product-image-alt" aria-hidden="true">
+                <div class="product-image-overlay">
+                  <span>Panoramic views</span>
+                </div>
+              </div>
+              <div class="product-body">
+                <h3 class="product-title">Observation Elevators</h3>
+                <p class="product-description">
+                  Panoramic glass lifts that transform vertical travel into a
+                  signature architectural experience.
+                </p>
+                <ul class="product-features">
+                  <li>Custom glass cabins &amp; structures</li>
+                  <li>Minimalist frames and concealed fixtures</li>
+                  <li>Dynamic lighting and branding options</li>
+                </ul>
+                <button class="product-cta" type="button">
+                  Learn more
+                </button>
+              </div>
+            </article>
+
+            <article
+              class="product-card"
+              data-category="architectural"
+              data-product="Escalators"
+            >
+              <div class="product-image" aria-hidden="true">
+                <div class="product-image-overlay">
+                  <span>Malls &amp; transit</span>
+                </div>
+              </div>
+              <div class="product-body">
+                <h3 class="product-title">Escalators &amp; Moving Walks</h3>
+                <p class="product-description">
+                  High‑availability escalators and moving walks for retail,
+                  transport hubs, and public facilities.
+                </p>
+                <ul class="product-features">
+                  <li>Indoor and outdoor configurations</li>
+                  <li>Energy‑saving operation modes</li>
+                  <li>Comprehensive safety monitoring</li>
+                </ul>
+                <button class="product-cta" type="button">
+                  Learn more
+                </button>
+              </div>
+            </article>
+
+            <article
+              class="product-card"
+              data-category="custom"
+              data-product="Custom Lift Solutions"
+            >
+              <div class="product-image product-image-alt" aria-hidden="true">
+                <div class="product-image-overlay">
+                  <span>Special applications</span>
+                </div>
+              </div>
+              <div class="product-body">
+                <h3 class="product-title">Custom Lift Solutions</h3>
+                <p class="product-description">
+                  Fully customized lifting systems for unique architectural,
+                  industrial, or access requirements.
+                </p>
+                <ul class="product-features">
+                  <li>Non‑standard sizes, loads, and travel heights</li>
+                  <li>Integration with building management systems</li>
+                  <li>Retrofit solutions for existing shafts</li>
+                </ul>
+                <button class="product-cta" type="button">
+                  Learn more
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects section -->
+      <section
+        id="projects"
+        class="scroll-mt-28 border-b border-slate-200 bg-slate-50 dark:border-slate-800/70 dark:bg-slate-950/95"
+      >
+        <div class="mx-auto max-w-6xl px-4 py-16 lg:px-6 lg:py-20">
+          <div class="flex flex-col gap-6 md:flex-row md:items-end">
+            <div data-animate="fade-up">
+              <p class="section-kicker">Selected projects</p>
+              <h2 class="section-title">
+                Proven performance across hospitals, towers, and infrastructure.
+              </h2>
+              <p class="section-body">
+                ELCO elevators operate daily in mission‑critical environments,
+                where uptime, ride quality, and safety cannot be compromised.
+              </p>
+            </div>
+            <div class="md:ml-auto" data-animate="fade-left">
+              <p class="text-xs text-slate-400">
+                The projects below are representative examples. Replace with
+                your own real references, photos, and case studies.
+              </p>
+            </div>
+          </div>
+
+          <!-- Project slider -->
+          <div
+            class="mt-8 overflow-hidden rounded-3xl border border-slate-800 bg-slate-950/80"
+            data-animate="fade-up"
+          >
+            <div
+              class="flex snap-x snap-mandatory gap-6 overflow-x-auto px-4 py-6 sm:px-6"
+              aria-label="Project gallery"
+            >
+              <!-- Hospital project -->
+              <article
+                class="project-card"
+                aria-label="Regional Heart Hospital"
+              >
+                <div class="project-image hospital"></div>
+                <div class="project-body">
+                  <h3 class="project-title">Regional Heart Hospital</h3>
+                  <p class="project-type">Hospitals &amp; healthcare</p>
+                  <p class="project-description">
+                    Bed and service elevators with antibacterial finishes,
+                    redundant safety systems, and priority controls for
+                    emergency teams.
+                  </p>
+                  <ul class="project-meta">
+                    <li>6 hospital bed elevators</li>
+                    <li>4 service elevators</li>
+                    <li>24/7 maintenance coverage</li>
+                  </ul>
+                </div>
+              </article>
+
+              <!-- Commercial tower -->
+              <article
+                class="project-card"
+                aria-label="Skyline Business Tower"
+              >
+                <div class="project-image commercial"></div>
+                <div class="project-body">
+                  <h3 class="project-title">Skyline Business Tower</h3>
+                  <p class="project-type">Commercial buildings</p>
+                  <p class="project-description">
+                    High‑speed passenger group with intelligent destination
+                    control, designed for dense office traffic and corporate
+                    image.
+                  </p>
+                  <ul class="project-meta">
+                    <li>8 high‑speed passenger elevators</li>
+                    <li>Destination control system</li>
+                    <li>Integrated access control</li>
+                  </ul>
+                </div>
+              </article>
+
+              <!-- Government facility -->
+              <article
+                class="project-card"
+                aria-label="Civic Services Complex"
+              >
+                <div class="project-image government"></div>
+                <div class="project-body">
+                  <h3 class="project-title">Civic Services Complex</h3>
+                  <p class="project-type">Government facilities</p>
+                  <p class="project-description">
+                    Public‑facing passenger and service lifts with vandal‑resist
+                    finishes and high availability for daily operations.
+                  </p>
+                  <ul class="project-meta">
+                    <li>Passenger &amp; service elevators</li>
+                    <li>Vandal‑resistant cabins</li>
+                    <li>Energy monitoring</li>
+                  </ul>
+                </div>
+              </article>
+
+              <!-- Industrial site -->
+              <article
+                class="project-card"
+                aria-label="North Logistics Hub"
+              >
+                <div class="project-image industrial"></div>
+                <div class="project-body">
+                  <h3 class="project-title">North Logistics Hub</h3>
+                  <p class="project-type">Industrial &amp; logistics</p>
+                  <p class="project-description">
+                    Heavy‑duty freight elevators supporting 24/7 warehouse
+                    operations, optimized for pallet and vehicle loading.
+                  </p>
+                  <ul class="project-meta">
+                    <li>High‑capacity freight elevators</li>
+                    <li>Rugged cabin finishes</li>
+                    <li>Remote status monitoring</li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services section -->
+      <section
+        id="services"
+        class="scroll-mt-28 border-b border-slate-200 bg-slate-50 dark:border-slate-800/70 dark:bg-slate-950"
+      >
+        <div class="mx-auto max-w-6xl px-4 py-16 lg:px-6 lg:py-20">
+          <div class="grid gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+            <div data-animate="fade-up">
+              <p class="section-kicker">Services</p>
+              <h2 class="section-title">
+                Full lifecycle support—from first drawing to daily operation.
+              </h2>
+              <p class="section-body">
+                ELCO provides a complete service portfolio to keep your
+                elevators and escalators running safely and efficiently over
+                decades of use.
+              </p>
+
+              <div
+                class="mt-8 grid gap-4 text-sm md:grid-cols-2"
+                aria-label="List of ELCO services"
+              >
+                <div class="service-card">
+                  <h3>Installation</h3>
+                  <p>
+                    End‑to‑end installation teams coordinating with your
+                    construction schedule, site constraints, and safety
+                    protocols.
+                  </p>
+                </div>
+                <div class="service-card">
+                  <h3>Maintenance</h3>
+                  <p>
+                    Preventive maintenance plans with scheduled inspections,
+                    genuine spare parts, and rapid fault resolution.
+                  </p>
+                </div>
+                <div class="service-card">
+                  <h3>Modernization</h3>
+                  <p>
+                    Upgrades for aging equipment, from control systems to
+                    complete cabin and drive replacements.
+                  </p>
+                </div>
+                <div class="service-card">
+                  <h3>Safety inspections</h3>
+                  <p>
+                    Compliance checks and safety audits aligned with local and
+                    international codes.
+                  </p>
+                </div>
+                <div class="service-card">
+                  <h3>Consulting &amp; design support</h3>
+                  <p>
+                    Technical guidance for architects, consultants, and
+                    developers at concept and tender stages.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Testimonials / stats -->
+            <div class="space-y-6" data-animate="fade-left">
+              <div
+                class="rounded-2xl border border-slate-800 bg-slate-950/80 p-5"
+              >
+                <p class="text-xs font-semibold uppercase tracking-[0.26em] text-slate-400">
+                  Client feedback
+                </p>
+                <blockquote class="mt-3 text-sm text-slate-200">
+                  “ELCO’s team supported us from design to handover on a complex
+                  mixed‑use development. Their responsiveness and technical
+                  clarity made the vertical transportation package one of the
+                  smoothest elements of the project.”
+                </blockquote>
+                <p class="mt-3 text-xs font-medium text-slate-400">
+                  — Project Director, Regional Real Estate Developer
+                </p>
+              </div>
+
+              <div
+                class="grid gap-4 rounded-2xl border border-slate-800 bg-slate-950/80 p-5 text-sm"
+              >
+                <div>
+                  <p class="text-xs uppercase tracking-[0.22em] text-slate-500">
+                    Service metrics
+                  </p>
+                  <div class="mt-3 grid grid-cols-3 gap-4">
+                    <div>
+                      <p
+                        class="text-lg font-semibold text-slate-50"
+                        data-counter
+                        data-counter-target="98"
+                      >
+                        0
+                      </p>
+                      <p class="mt-1 text-xs text-slate-400">
+                        Calls resolved within 24h*
+                      </p>
+                    </div>
+                    <div>
+                      <p
+                        class="text-lg font-semibold text-slate-50"
+                        data-counter
+                        data-counter-target="95"
+                      >
+                        0
+                      </p>
+                      <p class="mt-1 text-xs text-slate-400">
+                        Planned maintenance completion*
+                      </p>
+                    </div>
+                    <div>
+                      <p
+                        class="text-lg font-semibold text-slate-50"
+                        data-counter
+                        data-counter-target="24"
+                      >
+                        0
+                      </p>
+                      <p class="mt-1 text-xs text-slate-400">
+                        Support hours per day
+                      </p>
+                    </div>
+                  </div>
+                  <p class="mt-3 text-[11px] text-slate-500">
+                    *Illustrative KPIs—replace with actual internal metrics.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cabin & design showcase -->
+      <section
+        id="design"
+        class="scroll-mt-28 border-b border-slate-200 bg-slate-50 dark:border-slate-800/70 dark:bg-slate-950/95"
+      >
+        <div class="mx-auto max-w-6xl px-4 py-16 lg:px-6 lg:py-20">
+          <div class="flex flex-col gap-6 md:flex-row md:items-end">
+            <div data-animate="fade-up">
+              <p class="section-kicker">Cabin &amp; design</p>
+              <h2 class="section-title">
+                Cabin interiors and control panels that reflect your building’s
+                identity.
+              </h2>
+              <p class="section-body">
+                Work with ELCO to align cabin finishes, lighting, and control
+                panels with your brand and architecture—from understated
+                corporate to high‑impact hospitality statements.
+              </p>
+            </div>
+            <div class="md:ml-auto" data-animate="fade-left">
+              <p class="text-xs text-slate-400">
+                Use the cards below as placeholders for your own renderings and
+                cabin concept visuals.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="mt-8 grid gap-5 md:grid-cols-3"
+            data-animate="fade-up"
+            aria-label="Cabin and design gallery"
+          >
+            <!-- Cabin interiors -->
+            <figure class="design-card">
+              <div class="design-image design-cabin"></div>
+              <figcaption class="design-caption">
+                <h3>Premium cabin interiors</h3>
+                <p>
+                  Brushed stainless steel, glass, stone, or laminate finishes
+                  combined with architectural lighting.
+                </p>
+              </figcaption>
+            </figure>
+
+            <!-- COP / LOP -->
+            <figure class="design-card">
+              <div class="design-image design-cop"></div>
+              <figcaption class="design-caption">
+                <h3>COP / LOP design</h3>
+                <p>
+                  Ergonomic car and landing operating panels with clear
+                  displays, braille, and accessibility‑compliant layouts.
+                </p>
+              </figcaption>
+            </figure>
+
+            <!-- Special concepts -->
+            <figure class="design-card">
+              <div class="design-image design-concept"></div>
+              <figcaption class="design-caption">
+                <h3>Signature concepts</h3>
+                <p>
+                  Bespoke cabins for hotels, corporate headquarters, and
+                  observation decks that become part of the guest experience.
+                </p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ section -->
+      <section
+        id="faq"
+        class="scroll-mt-28 border-b border-slate-200 bg-slate-50 dark:border-slate-800/70 dark:bg-slate-950"
+      >
+        <div class="mx-auto max-w-6xl px-4 py-16 lg:px-6 lg:py-20">
+          <div class="max-w-3xl" data-animate="fade-up">
+            <p class="section-kicker">FAQ</p>
+            <h2 class="section-title">
+              Frequently asked questions about working with ELCO.
+            </h2>
+            <p class="section-body">
+              The answers below are indicative. Replace them with your company
+              specific processes and commitments.
+            </p>
+          </div>
+
+          <div
+            class="mt-8 space-y-3"
+            data-animate="fade-up"
+            aria-label="Frequently asked questions"
+          >
+            <div class="faq-item">
+              <button
+                class="faq-trigger"
+                type="button"
+                aria-expanded="false"
+              >
+                <span>Which building types do you serve?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-panel">
+                <p>
+                  ELCO supports residential, commercial, hospitality,
+                  healthcare, industrial, governmental, and mixed‑use projects,
+                  from low‑rise through high‑rise towers.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button
+                class="faq-trigger"
+                type="button"
+                aria-expanded="false"
+              >
+                <span>Can you modernize existing elevators from other brands?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-panel">
+                <p>
+                  Yes. Our modernization team can retrofit control systems,
+                  cabins, and drives for many major international brands—subject
+                  to site survey and technical assessment.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button
+                class="faq-trigger"
+                type="button"
+                aria-expanded="false"
+              >
+                <span>Do you provide 24/7 emergency support?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-panel">
+                <p>
+                  For contracted customers, ELCO can provide round‑the‑clock
+                  emergency response, with coverage adapted to your portfolio
+                  and service level requirements.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button
+                class="faq-trigger"
+                type="button"
+                aria-expanded="false"
+              >
+                <span>How early should we involve you in a new project?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-panel">
+                <p>
+                  Ideally at the concept or schematic design stage, so that
+                  traffic studies, shaft sizing, and equipment selection can be
+                  optimized alongside the architecture.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Blog / news section -->
+      <section
+        id="news"
+        class="scroll-mt-28 border-b border-slate-200 bg-slate-50 dark:border-slate-800/70 dark:bg-slate-950/95"
+      >
+        <div class="mx-auto max-w-6xl px-4 py-16 lg:px-6 lg:py-20">
+          <div class="flex flex-col gap-6 md:flex-row md:items-end">
+            <div data-animate="fade-up">
+              <p class="section-kicker">Insights &amp; updates</p>
+              <h2 class="section-title">
+                Articles and updates from the ELCO team.
+              </h2>
+              <p class="section-body">
+                Use this space to share news, code updates, safety bulletins,
+                and best practices with building owners and consultants.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="mt-8 grid gap-6 md:grid-cols-3"
+            data-animate="fade-up"
+            aria-label="Blog articles"
+          >
+            <article class="news-card">
+              <div class="news-tag">Safety</div>
+              <h3>
+                Annual safety checks: what building owners should verify in
+                their elevators.
+              </h3>
+              <p>
+                A checklist‑style overview you can replace with your own
+                guidance on safe elevator operation and compliance.
+              </p>
+              <p class="news-meta">Placeholder article · Replace with real</p>
+            </article>
+
+            <article class="news-card">
+              <div class="news-tag">Modernization</div>
+              <h3>
+                Modernizing legacy lifts: improving performance without
+                replacing the entire system.
+              </h3>
+              <p>
+                Explain your approach to upgrades, typical benefits, and how you
+                stage work to minimize building disruption.
+              </p>
+              <p class="news-meta">Placeholder article · Replace with real</p>
+            </article>
+
+            <article class="news-card">
+              <div class="news-tag">Projects</div>
+              <h3>
+                Delivering vertical transportation for mixed‑use developments.
+              </h3>
+              <p>
+                Highlight a flagship project, from design coordination to
+                commissioning, supported with photography and key figures.
+              </p>
+              <p class="news-meta">Placeholder article · Replace with real</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact section -->
+      <section
+        id="contact"
+        class="scroll-mt-28 border-b border-slate-200 bg-slate-50 dark:border-slate-800/70 dark:bg-slate-950"
+      >
+        <div class="mx-auto max-w-6xl px-4 py-16 lg:px-6 lg:py-20">
+          <div class="grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+            <!-- Contact form -->
+            <div data-animate="fade-up">
+              <p class="section-kicker">Contact</p>
+              <h2 class="section-title">
+                Discuss your next elevator or modernization project.
+              </h2>
+              <p class="section-body">
+                Share a few details about your building, and an ELCO
+                representative will respond with tailored options.
+              </p>
+
+              <form
+                class="mt-8 space-y-4 rounded-2xl border border-slate-800 bg-slate-950/80 p-5"
+                action="#"
+                method="post"
+                novalidate
+                aria-label="Contact form"
+              >
+                <div class="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label for="name" class="form-label">Name</label>
+                    <input
+                      type="text"
+                      id="name"
+                      name="name"
+                      class="form-input"
+                      placeholder="Your full name"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label for="company" class="form-label">Company</label>
+                    <input
+                      type="text"
+                      id="company"
+                      name="company"
+                      class="form-input"
+                      placeholder="Your organization (optional)"
+                    />
+                  </div>
+                </div>
+
+                <div class="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label for="email" class="form-label">Email</label>
+                    <input
+                      type="email"
+                      id="email"
+                      name="email"
+                      class="form-input"
+                      placeholder="you@example.com"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label for="phone" class="form-label">Phone</label>
+                    <input
+                      type="tel"
+                      id="phone"
+                      name="phone"
+                      class="form-input"
+                      placeholder="+20 ..."
+                    />
+                  </div>
+                </div>
+
+                <div class="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label for="project-type" class="form-label"
+                      >Project type</label
+                    >
+                    <select
+                      id="project-type"
+                      name="project-type"
+                      class="form-input"
+                    >
+                      <option>New installation</option>
+                      <option>Modernization</option>
+                      <option>Maintenance</option>
+                      <option>Consultation</option>
+                      <option>Other</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="building-type" class="form-label"
+                      >Building type</label
+                    >
+                    <select
+                      id="building-type"
+                      name="building-type"
+                      class="form-input"
+                    >
+                      <option>Residential</option>
+                      <option>Commercial</option>
+                      <option>Healthcare</option>
+                      <option>Industrial / logistics</option>
+                      <option>Government / public</option>
+                      <option>Other</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="message" class="form-label">Project details</label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows="4"
+                    class="form-input resize-y"
+                    placeholder="Share location, number of elevators, floors, and timelines."
+                    required
+                  ></textarea>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                  <p class="text-[11px] text-slate-500">
+                    By submitting this form, you agree that ELCO may contact you
+                    about this inquiry. Replace this text with your own
+                    compliance wording.
+                  </p>
+                  <button
+                    type="submit"
+                    class="inline-flex items-center justify-center rounded-full bg-brand-accent px-6 py-2.5 text-sm font-semibold text-slate-950 shadow-elevated-soft transition hover:bg-orange-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300"
+                  >
+                    Submit inquiry
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Contact details & map -->
+            <div class="space-y-6" data-animate="fade-left">
+              <div
+                class="rounded-2xl border border-slate-800 bg-slate-950/80 p-5"
+              >
+                <h3 class="text-sm font-semibold text-slate-50">
+                  Office &amp; contact
+                </h3>
+                <div class="mt-4 grid gap-4 text-sm sm:grid-cols-2">
+                  <div>
+                    <p class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+                      Office address
+                    </p>
+                    <p class="mt-2 text-slate-200">
+                      ELCO Elevators<br />
+                      Placeholder Street 123<br />
+                      City, Country
+                    </p>
+                  </div>
+                  <div>
+                    <p class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+                      Contact
+                    </p>
+                    <p class="mt-2 text-slate-200">
+                      Phone: +00 (000) 000 0000<br />
+                      Support: +00 (000) 000 0001<br />
+                      Email: info@elco-elevators.com
+                    </p>
+                  </div>
+                </div>
+
+                <div class="mt-4">
+                  <p class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+                    Social
+                  </p>
+                  <div class="mt-2 flex flex-wrap gap-2 text-xs">
+                    <a href="#" class="social-chip">LinkedIn</a>
+                    <a href="#" class="social-chip">Facebook</a>
+                    <a href="#" class="social-chip">Instagram</a>
+                    <a href="#" class="social-chip">YouTube</a>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="rounded-2xl border border-dashed border-slate-700 bg-slate-950/80 p-5"
+              >
+                <p class="text-xs font-semibold uppercase tracking-[0.22em] text-slate-500">
+                  Map placeholder
+                </p>
+                <div
+                  class="mt-3 flex h-48 items-center justify-center rounded-xl bg-gradient-to-br from-slate-900 via-slate-950 to-slate-900 text-xs text-slate-400"
+                >
+                  <p class="max-w-xs text-center">
+                    Embed your preferred map provider here (Google Maps, Mapbox,
+                    etc.) to show your office and service coverage area.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-slate-200 bg-slate-100 text-slate-600 dark:border-slate-800 dark:bg-brand-primary/95 dark:text-slate-500">
+      <div class="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-6 text-xs lg:flex-row lg:items-center lg:justify-between lg:px-6">
+        <p>
+          © <span id="footer-year"></span> ELCO Elevators. All rights reserved.
+          Replace with your actual legal entity.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="#home" class="hover:text-slate-300">Back to top</a>
+          <span class="hidden h-3 w-px bg-slate-700 lg:inline-block"></span>
+          <p>
+            Built as a modern, responsive UI concept for elevator manufacturers.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Product modal -->
+    <div
+      id="product-modal"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 px-4 py-10"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="product-modal-title"
+    >
+      <div
+        class="relative max-w-xl rounded-2xl border border-slate-800 bg-slate-950/95 p-6 shadow-elevated-soft"
+      >
+        <button
+          id="product-modal-close"
+          class="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-700/80 bg-slate-950/80 text-slate-200 hover:bg-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
+          aria-label="Close product details"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-4 w-4"
+            viewBox="0 0 20 20"
+            fill="currentColor"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M4.22 4.22a.75.75 0 0 1 1.06 0L10 8.94l4.72-4.72a.75.75 0 1 1 1.06 1.06L11.06 10l4.72 4.72a.75.75 0 1 1-1.06 1.06L10 11.06l-4.72 4.72a.75.75 0 0 1-1.06-1.06L8.94 10 4.22 5.28a.75.75 0 0 1 0-1.06Z"
+              clip-rule="evenodd"
+            />
+          </svg>
+        </button>
+        <h2
+          id="product-modal-title"
+          class="text-lg font-semibold text-slate-50"
+        >
+          Product title
+        </h2>
+        <p
+          id="product-modal-body"
+          class="mt-3 text-sm leading-relaxed text-slate-300"
+        >
+          Placeholder text for the selected product. Replace with detailed
+          specifications, options, and technical data sheets for your elevator
+          or escalator model lines.
+        </p>
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <p class="text-xs text-slate-400">
+            Use this modal to host product specifications, technical downloads,
+            or an enquiry link.
+          </p>
+          <a
+            href="#contact"
+            class="inline-flex items-center justify-center rounded-full bg-brand-accent px-5 py-2 text-xs font-semibold text-slate-950 shadow-elevated-soft hover:bg-orange-400"
+          >
+            Discuss this solution
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <script src="./main.js" defer></script>
+  </body>
+</html>
+

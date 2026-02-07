@@ -1,0 +1,855 @@
+/* Base tweaks on top of Tailwind
+   -------------------------------------------------- */
+html,
+body {
+  scroll-behavior: smooth;
+}
+
+.nav-link {
+  font-size: 0.875rem;
+  color: #e2e8f0;
+  transition: color 0.2s ease-out;
+}
+
+.nav-link:hover {
+  color: #f9fafb;
+}
+
+.nav-link-mobile {
+  border-radius: 9999px;
+  padding: 0.5rem 0.75rem;
+  color: #e2e8f0;
+  transition: background-color 0.2s ease-out, color 0.2s ease-out;
+}
+
+.nav-link-mobile:hover {
+  background-color: rgba(15, 23, 42, 0.85);
+  color: #f9fafb;
+}
+
+.section-kicker {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.26em;
+  color: #facc15; /* warm yellow accent, inspired by brand highlight */
+}
+
+.section-title {
+  margin-top: 0.75rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: #f9fafb;
+}
+
+@media (min-width: 640px) {
+  .section-title {
+    font-size: 1.875rem;
+  }
+}
+
+.section-body {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: #cbd5f5;
+}
+
+@media (min-width: 640px) {
+  .section-body {
+    font-size: 1rem;
+  }
+}
+
+/* Product cards
+   -------------------------------------------------- */
+.product-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid rgba(15, 23, 42, 0.95);
+  background: radial-gradient(circle at 0 0, rgba(37, 99, 235, 0.18), transparent 55%),
+    radial-gradient(circle at 100% 100%, rgba(15, 23, 42, 0.98), #020617);
+  box-shadow: 0 18px 40px -22px rgba(15, 23, 42, 0.9);
+  transition: transform 0.25s ease-out, box-shadow 0.25s ease-out,
+    border-color 0.25s ease-out, background 0.25s ease-out;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(59, 130, 246, 0.7);
+  box-shadow: 0 18px 45px -18px rgba(15, 23, 42, 0.9), 0 0 0 1px rgba(37, 99, 235, 0.35);
+}
+
+.product-image {
+  position: relative;
+  height: 10rem;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.28), transparent),
+    radial-gradient(circle at 10% 0, rgba(15, 23, 42, 0.9), transparent 60%);
+  background-image: linear-gradient(
+      135deg,
+      rgba(249, 115, 22, 0.2),
+      transparent
+    ),
+    radial-gradient(circle at 10% 0, rgba(148, 163, 184, 0.6), transparent 60%);
+}
+
+.product-image-alt {
+  background-image: linear-gradient(
+      135deg,
+      rgba(59, 130, 246, 0.16),
+      transparent
+    ),
+    radial-gradient(circle at 90% 20%, rgba(148, 163, 184, 0.6), transparent 60%);
+}
+
+.product-image-overlay {
+  position: absolute;
+  inset: 0.75rem;
+  display: flex;
+  align-items: flex-end;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  background-color: rgba(15, 23, 42, 0.45);
+  padding: 0 0.75rem 0.5rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: #e5e7eb;
+  backdrop-filter: blur(12px);
+}
+
+.product-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.product-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #f9fafb;
+}
+
+.product-description {
+  font-size: 0.875rem;
+  color: #cbd5f5;
+}
+
+.product-features {
+  list-style-type: disc;
+  padding-left: 1rem;
+  font-size: 0.75rem;
+  color: #cbd5f5;
+}
+
+.product-features li + li {
+  margin-top: 0.25rem;
+}
+
+.product-cta {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid rgba(30, 64, 175, 0.8);
+  background-color: rgba(15, 23, 42, 0.9);
+  padding: 0.5rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #e5e7eb;
+  transition: background-color 0.2s ease-out, border-color 0.2s ease-out,
+    color 0.2s ease-out, transform 0.2s ease-out;
+}
+
+.product-card:hover .product-cta {
+  border-color: #f59e0b;
+  background-color: #f59e0b;
+  color: #020617;
+  transform: translateY(-1px);
+}
+
+.product-filter {
+  border-radius: 9999px;
+  border: 1px solid rgba(30, 64, 175, 0.6);
+  background-color: rgba(15, 23, 42, 0.9);
+  padding: 0.25rem 0.75rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: #e2e8f0;
+  transition: background-color 0.2s ease-out, border-color 0.2s ease-out,
+    color 0.2s ease-out;
+}
+
+.product-filter:hover {
+  border-color: #f59e0b;
+  color: #fefce8;
+}
+
+.product-filter.active {
+  border-color: #f59e0b;
+  background-color: rgba(245, 158, 11, 0.18);
+  color: #fef3c7;
+}
+
+/* Projects
+   -------------------------------------------------- */
+.project-card {
+  display: flex;
+  min-width: 260px;
+  scroll-snap-align: start;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid rgba(15, 23, 42, 0.95);
+  background: radial-gradient(circle at 0 0, rgba(37, 99, 235, 0.16), transparent 55%),
+    #020617;
+  box-shadow: 0 18px 40px -22px rgba(15, 23, 42, 0.9);
+  transition: transform 0.25s ease-out, border-color 0.25s ease-out,
+    box-shadow 0.25s ease-out;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(37, 99, 235, 0.7);
+  box-shadow: 0 18px 45px -18px rgba(15, 23, 42, 0.9), 0 0 0 1px rgba(37, 99, 235, 0.35);
+}
+
+.project-image {
+  height: 10rem;
+  background: radial-gradient(circle at 0 0, rgba(15, 23, 42, 0.9), transparent 60%),
+    linear-gradient(135deg, #020617, #0b1120);
+  background-size: cover;
+  background-position: center;
+}
+
+.project-image.hospital {
+  background-image: linear-gradient(
+      135deg,
+      rgba(52, 211, 153, 0.2),
+      transparent
+    ),
+    radial-gradient(circle at 0 0, rgba(15, 23, 42, 0.7), transparent 60%);
+}
+
+.project-image.commercial {
+  background-image: linear-gradient(
+      135deg,
+      rgba(59, 130, 246, 0.23),
+      transparent
+    ),
+    radial-gradient(circle at 100% 0, rgba(15, 23, 42, 0.7), transparent 60%);
+}
+
+.project-image.government {
+  background-image: linear-gradient(
+      135deg,
+      rgba(249, 115, 22, 0.24),
+      transparent
+    ),
+    radial-gradient(circle at 0 100%, rgba(15, 23, 42, 0.8), transparent 60%);
+}
+
+.project-image.industrial {
+  background-image: linear-gradient(
+      135deg,
+      rgba(129, 140, 248, 0.23),
+      transparent
+    ),
+    radial-gradient(circle at 100% 100%, rgba(15, 23, 42, 0.8), transparent 60%);
+}
+
+.project-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  font-size: 0.875rem;
+}
+
+.project-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #f9fafb;
+}
+
+.project-type {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: #94a3b8;
+}
+
+.project-description {
+  font-size: 0.875rem;
+  color: #cbd5f5;
+}
+
+.project-meta {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.6875rem;
+  color: #e2e8f0;
+}
+
+.project-meta li {
+  border-radius: 9999px;
+  border: 1px solid rgba(30, 64, 175, 0.7);
+  background-color: rgba(15, 23, 42, 0.95);
+  padding: 0.25rem 0.75rem;
+}
+
+/* Services / testimonials
+   -------------------------------------------------- */
+.service-card {
+  border-radius: 1rem;
+  border: 1px solid rgba(15, 23, 42, 0.95);
+  background: radial-gradient(circle at 0 0, rgba(37, 99, 235, 0.2), transparent 55%),
+    #020617;
+  padding: 1rem;
+  transition: transform 0.25s ease-out, border-color 0.25s ease-out,
+    background 0.25s ease-out;
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(59, 130, 246, 0.7);
+  background: radial-gradient(circle at 0 0, rgba(59, 130, 246, 0.25), transparent 60%),
+    #020617;
+}
+
+.service-card h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #f9fafb;
+}
+
+.service-card p {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: #cbd5f5;
+}
+
+/* Design showcase
+   -------------------------------------------------- */
+.design-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid rgba(15, 23, 42, 0.95);
+  background-color: #020617;
+  box-shadow: 0 18px 40px -22px rgba(15, 23, 42, 0.9);
+  transition: transform 0.25s ease-out, border-color 0.25s ease-out,
+    box-shadow 0.25s ease-out;
+}
+
+.design-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(59, 130, 246, 0.7);
+  box-shadow: 0 18px 45px -18px rgba(15, 23, 42, 0.9), 0 0 0 1px rgba(37, 99, 235, 0.35);
+}
+
+.design-image {
+  height: 10rem;
+  background: radial-gradient(circle at 0 0, rgba(15, 23, 42, 0.9), transparent 60%),
+    linear-gradient(135deg, #020617, #0b1120);
+  background-size: cover;
+  background-position: center;
+}
+
+.design-cabin {
+  background-image: linear-gradient(
+      135deg,
+      rgba(148, 163, 184, 0.5),
+      transparent
+    ),
+    linear-gradient(0deg, rgba(15, 23, 42, 0.8), transparent);
+}
+
+.design-cop {
+  background-image: linear-gradient(
+      135deg,
+      rgba(249, 115, 22, 0.45),
+      transparent
+    ),
+    linear-gradient(0deg, rgba(15, 23, 42, 0.8), transparent);
+}
+
+.design-concept {
+  background-image: linear-gradient(
+      135deg,
+      rgba(59, 130, 246, 0.4),
+      transparent
+    ),
+    linear-gradient(0deg, rgba(15, 23, 42, 0.8), transparent);
+}
+
+.design-caption {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  font-size: 0.875rem;
+}
+
+.design-caption h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #f9fafb;
+}
+
+.design-caption p {
+  font-size: 0.875rem;
+  color: #cbd5f5;
+}
+
+/* FAQ
+   -------------------------------------------------- */
+.faq-item {
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid rgba(15, 23, 42, 0.95);
+  background-color: rgba(2, 6, 23, 0.95);
+}
+
+.faq-trigger {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #f9fafb;
+  transition: background-color 0.2s ease-out;
+}
+
+.faq-trigger:hover {
+  background-color: rgba(15, 23, 42, 0.9);
+}
+
+.faq-panel {
+  max-height: 0;
+  overflow: hidden;
+  padding: 0 1rem;
+  font-size: 0.875rem;
+  color: #cbd5f5;
+  transition:
+    max-height 0.3s ease-in-out,
+    padding-bottom 0.3s ease-in-out,
+    padding-top 0.3s ease-in-out;
+}
+
+.faq-item.open .faq-panel {
+  max-height: 10rem;
+  padding-top: 0;
+  padding-bottom: 1rem;
+}
+
+.faq-icon {
+  font-size: 1.125rem;
+  color: #94a3b8;
+}
+
+.faq-item.open .faq-icon {
+  color: #f59e0b;
+}
+
+/* Blog / news
+   -------------------------------------------------- */
+.news-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(15, 23, 42, 0.95);
+  background-color: rgba(2, 6, 23, 0.95);
+  padding: 1rem;
+  font-size: 0.875rem;
+  transition: transform 0.25s ease-out, border-color 0.25s ease-out,
+    background-color 0.25s ease-out;
+}
+
+.news-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(59, 130, 246, 0.7);
+  background-color: rgba(15, 23, 42, 0.98);
+}
+
+.news-card h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #f9fafb;
+}
+
+.news-card p {
+  font-size: 0.875rem;
+  color: #cbd5f5;
+}
+
+.news-meta {
+  margin-top: auto;
+  font-size: 0.6875rem;
+  color: #64748b;
+}
+
+.news-tag {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  background-color: rgba(245, 158, 11, 0.18);
+  padding: 0.25rem 0.75rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: #fed7aa;
+}
+
+/* Form inputs
+   -------------------------------------------------- */
+.form-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #94a3b8;
+}
+
+.form-input {
+  margin-top: 0.5rem;
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(15, 23, 42, 0.95);
+  background-color: rgba(2, 6, 23, 0.95);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  color: #f9fafb;
+  outline: none;
+  transition:
+    border-color 0.2s ease-out,
+    background-color 0.2s ease-out,
+    box-shadow 0.2s ease-out;
+}
+
+.form-input::placeholder {
+  color: #64748b;
+}
+
+.form-input:focus {
+  border-color: #f59e0b;
+  background-color: #020617;
+  box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.55);
+}
+
+.social-chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  border: 1px solid rgba(30, 64, 175, 0.7);
+  background-color: rgba(15, 23, 42, 0.95);
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  color: #e2e8f0;
+  transition: border-color 0.2s ease-out, color 0.2s ease-out,
+    background-color 0.2s ease-out;
+}
+
+.social-chip:hover {
+  border-color: #f59e0b;
+  background-color: rgba(245, 158, 11, 0.16);
+  color: #fef3c7;
+}
+
+/* Scroll animations
+   -------------------------------------------------- */
+[data-animate] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+[data-animate].in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Reduce motion preference */
+@media (prefers-reduced-motion: reduce) {
+  [data-animate] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* Light theme overrides (when html does NOT have .dark)
+   Ensures the theme switch affects text colors and card backgrounds. */
+html:not(.dark) body {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+html:not(.dark) .section-title {
+  color: #0f172a;
+}
+
+html:not(.dark) .section-body {
+  color: #475569;
+}
+
+html:not(.dark) .section-kicker {
+  color: #f59e0b;
+}
+
+html:not(.dark) .nav-link {
+  color: #0f172a;
+}
+
+html:not(.dark) .nav-link:hover {
+  color: #020617;
+}
+
+html:not(.dark) .nav-link-mobile {
+  color: #0f172a;
+}
+
+html:not(.dark) .nav-link-mobile:hover {
+  background-color: rgba(226, 232, 240, 0.9);
+  color: #020617;
+}
+
+/* Product cards - light mode */
+html:not(.dark) .product-card {
+  border-color: rgba(148, 163, 184, 0.6);
+  background: radial-gradient(circle at 0 0, rgba(37, 99, 235, 0.08), transparent 55%),
+    #ffffff;
+  box-shadow: 0 18px 40px -26px rgba(15, 23, 42, 0.45);
+}
+
+html:not(.dark) .product-card:hover {
+  border-color: rgba(37, 99, 235, 0.7);
+  box-shadow: 0 18px 45px -22px rgba(15, 23, 42, 0.6);
+}
+
+html:not(.dark) .product-image {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.16), transparent),
+    radial-gradient(circle at 10% 0, rgba(148, 163, 184, 0.6), transparent 60%);
+}
+
+html:not(.dark) .product-image-alt {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.16), transparent),
+    radial-gradient(circle at 90% 20%, rgba(148, 163, 184, 0.6), transparent 60%);
+}
+
+html:not(.dark) .product-image-overlay {
+  background-color: rgba(15, 23, 42, 0.35);
+  color: #e5e7eb;
+}
+
+html:not(.dark) .product-title {
+  color: #0f172a;
+}
+
+html:not(.dark) .product-description,
+html:not(.dark) .product-features {
+  color: #475569;
+}
+
+html:not(.dark) .product-cta {
+  border-color: rgba(37, 99, 235, 0.7);
+  background-color: #ffffff;
+  color: #1e293b;
+}
+
+html:not(.dark) .product-card:hover .product-cta {
+  background-color: #f59e0b;
+  border-color: #f59e0b;
+  color: #111827;
+}
+
+/* Project cards - light mode */
+html:not(.dark) .project-card {
+  border-color: rgba(148, 163, 184, 0.6);
+  background: radial-gradient(circle at 0 0, rgba(37, 99, 235, 0.08), transparent 55%),
+    #ffffff;
+  box-shadow: 0 18px 40px -26px rgba(15, 23, 42, 0.45);
+}
+
+html:not(.dark) .project-card:hover {
+  border-color: rgba(37, 99, 235, 0.7);
+}
+
+html:not(.dark) .project-image {
+  background: radial-gradient(circle at 0 0, rgba(148, 163, 184, 0.7), transparent 60%),
+    linear-gradient(135deg, #e5e7eb, #cbd5f5);
+}
+
+html:not(.dark) .project-title {
+  color: #0f172a;
+}
+
+html:not(.dark) .project-description {
+  color: #475569;
+}
+
+html:not(.dark) .project-type {
+  color: #6b7280;
+}
+
+html:not(.dark) .project-meta {
+  color: #1f2937;
+}
+
+html:not(.dark) .project-meta li {
+  border-color: rgba(148, 163, 184, 0.7);
+  background-color: #f9fafb;
+}
+
+/* Service cards - light mode */
+html:not(.dark) .service-card {
+  border-color: rgba(148, 163, 184, 0.6);
+  background: radial-gradient(circle at 0 0, rgba(37, 99, 235, 0.06), transparent 55%),
+    #ffffff;
+}
+
+html:not(.dark) .service-card:hover {
+  border-color: rgba(37, 99, 235, 0.7);
+}
+
+html:not(.dark) .service-card h3 {
+  color: #0f172a;
+}
+
+html:not(.dark) .service-card p {
+  color: #475569;
+}
+
+/* Design cards - light mode */
+html:not(.dark) .design-card {
+  border-color: rgba(148, 163, 184, 0.6);
+  background-color: #ffffff;
+}
+
+html:not(.dark) .design-card:hover {
+  border-color: rgba(37, 99, 235, 0.7);
+}
+
+html:not(.dark) .design-image {
+  background: radial-gradient(circle at 0 0, rgba(148, 163, 184, 0.7), transparent 60%),
+    linear-gradient(135deg, #e5e7eb, #cbd5f5);
+}
+
+html:not(.dark) .design-caption h3 {
+  color: #0f172a;
+}
+
+html:not(.dark) .design-caption p {
+  color: #475569;
+}
+
+/* FAQ - light mode */
+html:not(.dark) .faq-item {
+  border-color: rgba(148, 163, 184, 0.6);
+  background-color: #ffffff;
+}
+
+html:not(.dark) .faq-trigger {
+  color: #0f172a;
+}
+
+html:not(.dark) .faq-trigger:hover {
+  background-color: #e5e7eb;
+}
+
+html:not(.dark) .faq-panel {
+  color: #475569;
+}
+
+html:not(.dark) .faq-icon {
+  color: #6b7280;
+}
+
+html:not(.dark) .faq-item.open .faq-icon {
+  color: #f59e0b;
+}
+
+/* News / blog cards - light mode */
+html:not(.dark) .news-card {
+  border-color: rgba(148, 163, 184, 0.6);
+  background-color: #ffffff;
+}
+
+html:not(.dark) .news-card:hover {
+  border-color: rgba(37, 99, 235, 0.7);
+  background-color: #f9fafb;
+}
+
+html:not(.dark) .news-card h3 {
+  color: #0f172a;
+}
+
+html:not(.dark) .news-card p {
+  color: #475569;
+}
+
+html:not(.dark) .news-meta {
+  color: #6b7280;
+}
+
+html:not(.dark) .news-tag {
+  background-color: rgba(245, 158, 11, 0.1);
+  color: #92400e;
+}
+
+/* Form inputs - light mode */
+html:not(.dark) .form-label {
+  color: #6b7280;
+}
+
+html:not(.dark) .form-input {
+  border-color: rgba(148, 163, 184, 0.8);
+  background-color: #ffffff;
+  color: #0f172a;
+}
+
+html:not(.dark) .form-input::placeholder {
+  color: #9ca3af;
+}
+
+html:not(.dark) .form-input:focus {
+  border-color: #f59e0b;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.6);
+}
+
+/* Social chips - light mode */
+html:not(.dark) .social-chip {
+  border-color: rgba(148, 163, 184, 0.8);
+  background-color: #f9fafb;
+  color: #0f172a;
+}
+
+html:not(.dark) .social-chip:hover {
+  border-color: #f59e0b;
+  background-color: #fffbeb;
+  color: #92400e;
+}
+
+
